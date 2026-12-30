@@ -1,0 +1,40 @@
+/* One theme per role: accent, page background, dark sidebar. */
+.app-canvas[data-role] { --accent: #0F9F76; --page: #ECFDF5; --rail: #064E3B; --strong: #0A7354; }
+.app-canvas[data-role='Administrator'] { --accent: #7C5CE0; --page: #F3F0FF; --rail: #2E1F5E; --strong: #6344C4; }
+.app-canvas[data-role='Department Manager'] { --accent: #1D6FD8; --page: #EAF2FF; --rail: #132A4A; --strong: #175BB2; }
+.app-canvas[data-role='Field Officer'] { --accent: #E4702E; --page: #FFF7ED; --rail: #4A2510; --strong: #A94D14; }
+
+.app-canvas[data-role] {
+  --canvas: var(--page);
+  --navy: var(--rail);
+  --navy-deep: var(--rail);
+  --btn-dark: var(--strong);
+  --btn-dark-hover: var(--rail);
+  --cyan: var(--accent);
+  --cyan-deep: var(--strong);
+  --cyan-bright: #fff;
+  background: var(--page);
+}
+.app-canvas[data-role] .main-area,
+.app-canvas[data-role] .topbar { background: var(--page); }
+.app-canvas[data-role] .app-shell { grid-template-columns: 290px minmax(0, 1fr); background: var(--page); }
+
+.side { display: grid; grid-template-columns: 62px minmax(0, 1fr); background: #fff; border-right: 1px solid var(--border); }
+.rail { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 0; background: var(--rail); }
+.rail-btn { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; color: rgba(255,255,255,.75); }
+.rail-btn:hover { background: rgba(255,255,255,.12); color: #fff; }
+.rail-btn.is-active { background: var(--accent); color: #fff; }
+.side-column { display: flex; flex-direction: column; gap: 16px; padding: 16px 10px; min-width: 0; }
+.menu-toggle, .side-close, .nav-backdrop { display: none; }
+
+@media (max-width: 1080px) {
+  .app-canvas[data-role] .app-shell { grid-template-columns: minmax(0, 1fr); }
+  .side {
+    position: fixed; inset: 0 auto 0 0; z-index: 60; width: min(300px, 88vw);
+    transform: translateX(-105%); visibility: hidden; overflow-y: auto;
+    transition: transform .22s ease, visibility .22s;
+  }
+  .side.is-open { transform: none; visibility: visible; }
+  .nav-backdrop { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(15, 20, 30, .5); }
+  .menu-toggle, .side-close { display: inline-flex; padding: 6px; border-radius: 8px; }
+}

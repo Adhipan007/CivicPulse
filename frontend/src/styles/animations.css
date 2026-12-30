@@ -1,0 +1,299 @@
+/* CivicPulse Motion System — Fast, Tactile, Zero Layout Shift */
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideDrawerIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0.92;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(23, 122, 76, 0.45);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(23, 122, 76, 0);
+    opacity: 0.85;
+  }
+}
+
+@keyframes offlinePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(217, 119, 6, 0);
+  }
+}
+
+@keyframes barPulseGlow {
+  0% { transform: scaleY(1); filter: brightness(1); }
+  45% { transform: scaleY(1.06); filter: brightness(1.3); }
+  100% { transform: scaleY(1); filter: brightness(1); }
+}
+
+@keyframes dotRingPulse {
+  0% { box-shadow: 0 0 0 0 var(--status-ring); }
+  70% { box-shadow: 0 0 0 7px rgba(0, 0, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+}
+
+@keyframes numberTick {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+
+@keyframes sparklineDraw {
+  from { stroke-dashoffset: 320; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes spinLoop {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spin {
+  animation: spinLoop 800ms linear infinite;
+}
+
+.anim-enter {
+  animation: cardEntrance 320ms var(--ease-spring) both;
+}
+
+.delay-1 { animation-delay: 40ms; }
+.delay-2 { animation-delay: 80ms; }
+.delay-3 { animation-delay: 120ms; }
+.delay-4 { animation-delay: 160ms; }
+.delay-5 { animation-delay: 200ms; }
+.delay-6 { animation-delay: 240ms; }
+
+/*
+ * Interactive Status Box (Active / Resolved / In Review / Overdue)
+ * Strictly 180ms cubic-bezier(.2,.8,.2,1), will-change: transform,
+ * hover & touch (:active), zero layout shift.
+ */
+.status-box {
+  --status-color: var(--teal);
+  --status-bg: var(--teal-bg);
+  --status-bg-bright: var(--teal-bg-bright);
+  --status-ring: var(--teal-ring);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 16px 14px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--status-bg);
+  border: 1px solid rgba(23, 32, 46, 0.05);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  will-change: transform;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 180ms cubic-bezier(.2, .8, .2, 1),
+    box-shadow 180ms cubic-bezier(.2, .8, .2, 1),
+    background-color 180ms cubic-bezier(.2, .8, .2, 1),
+    border-color 180ms cubic-bezier(.2, .8, .2, 1);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.status-box::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--status-color);
+  transform-origin: center;
+  transition: width 180ms cubic-bezier(.2, .8, .2, 1), filter 180ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.status-box.is-active-filter {
+  border-color: var(--status-color);
+  background: var(--status-bg-bright);
+  box-shadow: var(--shadow-lift);
+}
+
+.status-box:hover,
+.status-box:focus-visible,
+.status-box:active,
+.status-box.is-touched {
+  transform: translate3d(0, -2px, 0) scale(1.02);
+  background: var(--status-bg-bright);
+  box-shadow: var(--shadow-lift);
+  outline: none;
+}
+
+.status-box:hover::before,
+.status-box:focus-visible::before,
+.status-box:active::before,
+.status-box.is-touched::before {
+  animation: barPulseGlow 180ms cubic-bezier(.2, .8, .2, 1);
+  filter: brightness(1.18);
+}
+
+.status-box:hover .status-box-dot,
+.status-box:focus-visible .status-box-dot,
+.status-box:active .status-box-dot,
+.status-box.is-touched .status-box-dot {
+  animation: dotRingPulse 180ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.status-box:hover .status-box-num,
+.status-box:focus-visible .status-box-num,
+.status-box:active .status-box-num,
+.status-box.is-touched .status-box-num {
+  animation: numberTick 180ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.status-box.tone-teal {
+  --status-color: var(--teal);
+  --status-bg: var(--teal-bg);
+  --status-bg-bright: var(--teal-bg-bright);
+  --status-ring: var(--teal-ring);
+}
+.status-box.tone-emerald {
+  --status-color: var(--emerald);
+  --status-bg: var(--emerald-bg);
+  --status-bg-bright: var(--emerald-bg-bright);
+  --status-ring: var(--emerald-ring);
+}
+.status-box.tone-amber {
+  --status-color: var(--amber);
+  --status-bg: var(--amber-bg);
+  --status-bg-bright: var(--amber-bg-bright);
+  --status-ring: var(--amber-ring);
+}
+.status-box.tone-red {
+  --status-color: var(--red);
+  --status-bg: var(--red-bg);
+  --status-bg-bright: var(--red-bg-bright);
+  --status-ring: var(--red-ring);
+}
+
+.status-box-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.status-box-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--status-color);
+  letter-spacing: 0.01em;
+}
+
+.status-box-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status-color);
+  flex-shrink: 0;
+}
+
+.status-box-num {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  will-change: transform;
+}
+
+.status-box-meta {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.status-box-delta {
+  font-weight: 700;
+  color: var(--status-color);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

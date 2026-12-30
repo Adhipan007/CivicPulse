@@ -1,0 +1,48 @@
+const minsAgo = (m) => new Date(Date.now() - m * 60000).toISOString();
+
+export const MOCK_JOBS = [
+  {
+    id: 'job-901',
+    orgId: 'org-metro',
+    type: 'EMAIL_NOTIFICATION',
+    target: 'CP-2026-0142 SLA breach alert',
+    status: 'Sent',
+    attempts: 1,
+    maxAttempts: 3,
+    idempotencyKey: 'ntf-0142-sla-breach-v1',
+    updatedAt: minsAgo(12),
+  },
+  {
+    id: 'job-902',
+    orgId: 'org-metro',
+    type: 'IMAGE_PROCESSING',
+    target: 'overpass-potholes.png (thumbnail + EXIF strip)',
+    status: 'Sent',
+    attempts: 1,
+    maxAttempts: 3,
+    idempotencyKey: 'img-0148-thumb-v1',
+    updatedAt: minsAgo(36),
+  },
+  {
+    id: 'job-903',
+    orgId: 'org-metro',
+    type: 'SMS_NOTIFICATION',
+    target: 'CP-2026-0155 resident ack receipt',
+    status: 'Retrying',
+    attempts: 2,
+    maxAttempts: 3,
+    idempotencyKey: 'ntf-0155-ack-v1',
+    updatedAt: minsAgo(4),
+  },
+  {
+    id: 'job-904',
+    orgId: 'org-metro',
+    type: 'WEBHOOK_DISPATCH',
+    target: 'CP-2026-0134 escalation digest',
+    status: 'Failed',
+    attempts: 3,
+    maxAttempts: 3,
+    idempotencyKey: 'wh-0134-esc-v1',
+    updatedAt: minsAgo(22),
+  },
+];

@@ -1,0 +1,45 @@
+# Copy this file to application-local.properties and fill it in. Never commit that file.
+
+spring.datasource.username=root
+spring.datasource.password=PUT_YOUR_MYSQL_PASSWORD_HERE
+
+# Any random text of 32 or more characters. If empty, everyone is signed out on restart.
+app.jwt-secret=
+
+# The first administrator. Used only when the database has no users.
+app.admin.name=Your Name
+app.admin.email=you@example.com
+app.admin.password=CHOOSE_8_OR_MORE_CHARACTERS
+app.admin.org-name=Your City Corporation
+app.admin.org-code=YCC
+app.admin.org-city=Your City
+
+spring.datasource.url=jdbc:mysql://localhost:3306/civicpulse
+spring.datasource.username=root
+spring.datasource.password=
+
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.show-sql=true
+
+app.admin.name=System Admin
+app.admin.email=admin@civicpulse.com
+app.admin.password=ChangeThis@123
+
+app.admin.org-name=CivicPulse
+app.admin.org-code=CIVIC
+app.admin.org-city=Chennai
+
+
+
+
+
+service_o24rzz7
+
+template_b32uute
+
+API keys
+Public Key
+TVYDGEoY20ef48Ocw
+Private Key
+F_jds3oc7mAHwCyiAyJbW
+

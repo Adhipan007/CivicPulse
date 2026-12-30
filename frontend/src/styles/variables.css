@@ -1,0 +1,78 @@
+/* CivicPulse Design Tokens — Light Municipal Aesthetic */
+:root {
+  /* Core Surfaces */
+  --canvas: #EFECE6;
+  --surface: #FDFCFA;
+  --surface-elevated: #FFFFFF;
+  --surface-muted: #F5F3EE;
+  --surface-hover: #F0EDE6;
+
+  /* Ink & Brand Navy */
+  --ink: #17202E;
+  --ink-secondary: #434E5E;
+  --ink-muted: #667085;
+  --ink-subtle: #8C95A3;
+  --navy: #1E2A44;
+  --navy-deep: #151E33;
+  --navy-soft: rgba(30, 42, 68, 0.08);
+  --btn-dark: #111111;
+  --btn-dark-hover: #000000;
+
+  /* Geometric Brand Accents */
+  --cyan: #2BB3C0;
+  --cyan-bright: #63D2DC;
+  --cyan-deep: #1E929E;
+  --cyan-tint: rgba(43, 179, 192, 0.12);
+  --orange: #F04E23;
+  --burgundy: #C92C4A;
+
+  /* Status Tokens */
+  --teal: #0A7C74;
+  --teal-bg: rgba(10, 124, 116, 0.08);
+  --teal-bg-bright: rgba(10, 124, 116, 0.16);
+  --teal-ring: rgba(10, 124, 116, 0.28);
+
+  --emerald: #177A4C;
+  --emerald-bg: rgba(23, 122, 76, 0.08);
+  --emerald-bg-bright: rgba(23, 122, 76, 0.16);
+  --emerald-ring: rgba(23, 122, 76, 0.28);
+
+  --amber: #D97706;
+  --amber-bg: rgba(217, 119, 6, 0.09);
+  --amber-bg-bright: rgba(217, 119, 6, 0.18);
+  --amber-ring: rgba(217, 119, 6, 0.30);
+
+  --red: #DC2626;
+  --red-bg: rgba(220, 38, 38, 0.08);
+  --red-bg-bright: rgba(220, 38, 38, 0.16);
+  --red-ring: rgba(220, 38, 38, 0.28);
+
+  /* Borders & Hairlines */
+  --border: rgba(23, 32, 46, 0.10);
+  --border-strong: rgba(23, 32, 46, 0.22);
+  --underline: rgba(23, 32, 46, 0.20);
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Geometry */
+  --radius-shell: 18px;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-shell: 0 24px 60px -24px rgba(23, 32, 46, 0.18), 0 4px 16px -4px rgba(23, 32, 46, 0.06);
+  --shadow-card: 0 2px 8px -2px rgba(23, 32, 46, 0.05), 0 1px 2px rgba(23, 32, 46, 0.04);
+  --shadow-lift: 0 10px 24px -10px rgba(23, 32, 46, 0.16), 0 2px 6px rgba(23, 32, 46, 0.05);
+  --shadow-modal: 0 28px 70px -16px rgba(21, 30, 51, 0.32), 0 8px 24px rgba(21, 30, 51, 0.12);
+
+  /* Motion */
+  --ease-snappy: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 140ms;
+  --t-status: 180ms;
+  --t-base: 240ms;
+}
