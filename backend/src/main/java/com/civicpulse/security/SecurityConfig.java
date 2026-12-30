@@ -52,8 +52,12 @@ public class SecurityConfig {
         ));
 
         config.setAllowedHeaders(List.of(
-                "Authorization", "Content-Type", "Accept", "Origin"
-        ));
+    "Authorization",
+    "Content-Type",
+    "Accept",
+    "Origin",
+    "If-Match"
+));
 
         config.setExposedHeaders(List.of("Authorization"));
         config.setAllowCredentials(false);
